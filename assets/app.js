@@ -55,16 +55,143 @@
   // ---------------------------------------------------------------- liens
   // v : le même visiteur dans l'appli d'essai, puis à son retour sur cette page
   var appLink = cfg.appUrl + (cfg.appUrl.indexOf('?') >= 0 ? '&' : '?') + 'utm_source=landing' + (visit.id ? '&v=' + visit.id : '');
-  // data-app="fruit-factory" : ouvre l'appli directement sur l'écran de ce jeu (sans accueil ni prénom)
+  // data-app="fruit-factory" : le jeu s'ouvre PAR-DESSUS la page (l'appli dans un cadre, ?embed=1),
+  // sur l'écran de ce jeu. Le lien garde sa vraie adresse (nouvel onglet, ou secours si le cadre ne s'ouvre pas).
+  var player = makePlayer();
   $$('[data-app]').forEach(function (a) {
     var jeu = a.getAttribute('data-app');
     a.href = appLink + (jeu ? '&jeu=' + encodeURIComponent(jeu) : '');
-    a.addEventListener('click', function () {
+    a.addEventListener('click', function (ev) {
       track('EssaiDemo', { jeu: a.getAttribute('data-track') });
       visit.step('demo', { jeu: jeu });
-      visit.leftForDemo();
+      if (!player || ev.ctrlKey || ev.metaKey || ev.shiftKey) { visit.leftForDemo(); return; }
+      ev.preventDefault();
+      var card = a.closest('article');
+      var h = card && $('h3', card);
+      player.open(jeu, h ? h.textContent.trim() : 'Math Adventure', a);
     });
   });
+
+  /**
+   * Fenêtre de jeu. Le cadre est créé au premier « Jouer » puis GARDÉ : fermer = pause (l'appli coupe le son
+   * et met le jeu en pause), rouvrir le même jeu = on reprend exactement là ; un autre jeu = message à l'appli,
+   * sans rechargement. Le retour du téléphone ferme la fenêtre (une entrée d'historique par ouverture).
+   */
+  function makePlayer() {
+    var root = $('#player');
+    if (!root || !cfg.appUrl) return null;
+    var stage = $('#player-stage'), loading = $('#player-loading'), slow = $('#player-slow');
+    var appOrigin = '';
+    try { appOrigin = new URL(cfg.appUrl).origin; } catch (e) { return null; }
+    var frame = null, ready = false, loaded = false, isOpen = false;
+    var current = '', shownJeu = '', opener = null, afterClose = null, slowTimer = 0, closeTimer = 0;
+
+    function post(msg) { if (frame && ready) frame.contentWindow.postMessage(msg, appOrigin); }
+    function inert(on) {
+      $$('body > *').forEach(function (el) { if (el !== root && el.tagName !== 'SCRIPT') el.inert = on; });
+    }
+    function doneLoading() {
+      clearTimeout(slowTimer);
+      loading.hidden = true;
+    }
+
+    function create(jeu) {
+      frame = document.createElement('iframe');
+      frame.title = 'Jeu d’essai Math Adventure';
+      frame.allow = 'autoplay; fullscreen';
+      // src AVANT l'insertion : pas d'entrée d'historique en plus
+      frame.src = appLink + '&embed=1&jeu=' + encodeURIComponent(jeu);
+      frame.addEventListener('load', function () {
+        loaded = true;
+        // ancienne version de l'appli (pas de « prête ») : on montre le jeu quand même
+        setTimeout(function () { if (!ready) doneLoading(); }, 1500);
+      });
+      shownJeu = jeu;
+      loading.hidden = false;
+      slow.hidden = true;
+      $('#player-out').href = appLink + '&jeu=' + encodeURIComponent(jeu);
+      slowTimer = setTimeout(function () { slow.hidden = false; }, 15000);
+      stage.appendChild(frame);
+    }
+
+    window.addEventListener('message', function (e) {
+      if (!frame || e.source !== frame.contentWindow || e.origin !== appOrigin) return;
+      var d = e.data || {};
+      if (d.type === 'ma:ready') {
+        ready = true;
+        doneLoading();
+        if (current && current !== shownJeu) { shownJeu = current; post({ type: 'ma:open', jeu: current }); }
+        if (!isOpen) post({ type: 'ma:hidden' });
+        else frame.focus();
+      } else if (d.type === 'ma:buy') {
+        // « Acheter » dans le jeu : la fenêtre se ferme sur l'offre
+        visit.step('cta', { id: 'jeu-acheter', from: String(d.from || '') });
+        afterClose = function () {
+          var offerEl = $('#offre');
+          if (!offerEl) return;
+          offerEl.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          offerEl.setAttribute('tabindex', '-1');
+          offerEl.focus({ preventScroll: true });
+        };
+        close();
+      } else if (d.type === 'ma:play') {
+        track('EssaiPartie', { jeu: String(d.jeu || '') });
+      }
+    });
+
+    function open(jeu, name, from) {
+      opener = from;
+      current = jeu;
+      $('#player-title').textContent = name;
+      if (!frame) create(jeu);
+      else if (jeu !== shownJeu) {
+        if (ready) { shownJeu = jeu; post({ type: 'ma:open', jeu: jeu }); }
+        else if (loaded) { shownJeu = jeu; frame.src = appLink + '&embed=1&jeu=' + encodeURIComponent(jeu); }
+        // sinon : encore en chargement, « prête » ouvrira le bon jeu
+      } else post({ type: 'ma:shown' }); // même jeu : on reprend la partie
+      if (isOpen) return;
+      isOpen = true;
+      clearTimeout(closeTimer);
+      root.classList.remove('is-closing');
+      root.hidden = false;
+      void root.offsetWidth; // l'état de départ est posé avant l'animation d'entrée
+      root.classList.add('is-on');
+      document.documentElement.classList.add('player-open');
+      inert(true);
+      try { history.pushState({ maPlayer: 1 }, ''); } catch (e) {}
+      // le focus va au jeu : clavier et lecteurs d'écran y entrent directement (la croix reste au Tab arrière)
+      setTimeout(function () { (ready ? frame : $('[data-player-close]', root)).focus(); }, 50);
+    }
+
+    function hide() {
+      if (!isOpen) return;
+      isOpen = false;
+      post({ type: 'ma:hidden' });
+      root.classList.add('is-closing');
+      root.classList.remove('is-on');
+      document.documentElement.classList.remove('player-open');
+      inert(false);
+      closeTimer = setTimeout(function () { root.hidden = true; root.classList.remove('is-closing'); }, reduced ? 130 : 190);
+      var cb = afterClose;
+      afterClose = null;
+      // après le retour d'historique : le navigateur y restaure la position de défilement, qui écraserait la nôtre
+      if (cb) setTimeout(cb, 60);
+      else if (opener) opener.focus({ preventScroll: true });
+    }
+
+    // Croix / Échap / clic sur le fond : on consomme l'entrée d'historique, popstate referme
+    function close() {
+      if (!isOpen) return;
+      if (history.state && history.state.maPlayer) history.back();
+      else hide();
+    }
+    window.addEventListener('popstate', function () { if (isOpen) hide(); });
+    $('[data-player-close]', root).addEventListener('click', close);
+    root.addEventListener('click', function (e) { if (e.target === root) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen) close(); });
+
+    return { open: open };
+  }
   $$('[data-track]').forEach(function (a) {
     if (a.hasAttribute('data-app')) return;
     a.addEventListener('click', function () { visit.step('cta', { id: a.getAttribute('data-track') }); });

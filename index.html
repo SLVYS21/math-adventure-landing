@@ -202,7 +202,7 @@
             </div>
           </article>
         </div>
-        <p class="hint">Le jeu s’ouvre dans votre navigateur. Les autres jeux s’y affichent avec un cadenas : ils se débloquent avec la version complète.</p>
+        <p class="hint">Le jeu s’ouvre ici, par-dessus la page. Fermez-le avec la croix : la partie reste où il l’a laissée. Les autres jeux s’y affichent avec un cadenas : ils se débloquent avec la version complète.</p>
       </div>
     </section>
 
@@ -419,6 +419,26 @@
   <div class="sticky" id="sticky" aria-hidden="true">
     <span><strong data-price></strong><small data-sticky-note>une seule fois</small></span>
     <a class="btn btn--buy" href="#offre" tabindex="-1" data-track="sticky-offre">Acheter</a>
+  </div>
+
+  <!-- Jeu d'essai joué par-dessus la page (l'appli dans un cadre, ?embed=1). Fermer = pause, rouvrir = on reprend. -->
+  <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="player-title" hidden>
+    <div class="player__sheet">
+      <div class="player__bar">
+        <img src="assets/tim.svg" alt="" width="32" height="32">
+        <p class="player__title"><small>Essai gratuit</small><span id="player-title">Math Adventure</span></p>
+        <button class="player__close" type="button" data-player-close aria-label="Fermer le jeu">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="player__stage" id="player-stage">
+        <div class="player__state" id="player-loading">
+          <img class="player__tim" src="assets/tim.svg" alt="" width="72" height="72">
+          <p class="player__msg">Tim prépare le jeu…</p>
+          <p class="player__slow" id="player-slow" hidden>Ça prend du temps : la connexion est peut-être lente.<br><a id="player-out" href="#" target="_blank" rel="noopener">Ouvrir le jeu dans une nouvelle page</a></p>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="assets/app.js" defer></script>
