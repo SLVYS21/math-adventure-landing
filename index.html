@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-h="jeu">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Math Adventure · 30 jeux de maths du CI au CM2</title>
-  <meta name="description" content="Votre enfant va enfin comprendre les maths, pas juste les réciter. 30 jeux et plus de 80 activités du CI au CM2, sans internet. Essayez 7 jeux gratuitement, puis un seul paiement de 4 900 F CFA.">
+  <meta name="description" content="Et si les maths devenaient le jeu préféré de vos enfants ? 30 jeux et plus de 80 activités du CI au CM2, sans internet. Essayez 7 jeux gratuitement, puis un seul paiement de 4 900 F CFA.">
   <meta name="theme-color" content="#1a73c8">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Math Adventure · comprendre les maths, pas juste les réciter">
+  <meta property="og:title" content="Math Adventure · et si les maths devenaient leur jeu préféré ?">
   <meta property="og:description" content="Essayez gratuitement 7 jeux dans votre navigateur. Version complète : 4 900 F CFA, une seule fois.">
   <meta property="og:image" content="assets/og.jpg">
   <link rel="icon" href="assets/icon-192.png">
@@ -15,6 +15,20 @@
   <link rel="preload" href="assets/fonts/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/config.js"></script>
+  <script>
+    // Test A/B du message d'accueil : une variante par visiteur, gardée d'une visite à l'autre.
+    // ?h=jeu|conges|comprendre force une variante (lien de pub assorti, ou pour la voir soi-même).
+    (function () {
+      var t = (window.MA_CONFIG || {}).heroTest || {}, all = ['jeu', 'conges', 'comprendre'];
+      var pool = t.variants || ['jeu'];
+      if (t.until && Date.now() > Date.parse(t.until)) pool = [t.after || 'jeu'];
+      var h = new URLSearchParams(location.search).get('h'), saved = null;
+      try { saved = localStorage.getItem('ma-h'); } catch (e) {}
+      if (all.indexOf(h) < 0) h = pool.indexOf(saved) >= 0 ? saved : pool[Math.floor(Math.random() * pool.length)];
+      try { localStorage.setItem('ma-h', h); } catch (e) {}
+      document.documentElement.setAttribute('data-h', h);
+    })();
+  </script>
   <script src="assets/pixel.js"></script>
   <script src="assets/visit.js"></script>
 </head>
@@ -42,10 +56,15 @@
     <section class="hero">
       <div class="wrap hero__grid">
         <div class="hero__text">
+          <!-- Variantes du message (test A/B) : seule celle de <html data-h> s'affiche, voir styles.css -->
           <p class="eyebrow">Du CI au CM2 · marche sans internet · <span data-price-short>4 900 F</span> une seule fois</p>
-          <h1>Votre enfant va enfin <em>comprendre</em> les maths, pas juste les réciter.</h1>
-          <p class="lead">30 jeux et plus de 80 activités pour compter, calculer, rendre la monnaie en francs CFA, lire l’heure et réussir ses tables. En manipulant, en jouant, en voyant pourquoi c’est juste.</p>
-          <p class="hero__for">Pour les enfants qui détestent les maths, qui oublient leurs tables, ou qui ont besoin de voir pour comprendre.</p>
+          <h1><span data-v="conges">Les congés arrivent. Occupez vos enfants avec des jeux <em>amusants</em> qui les rendent forts en maths.</span><span data-v="jeu">Et si les maths devenaient le <em>jeu préféré</em> de vos enfants ?</span><span data-v="comprendre">Votre enfant va enfin <em>comprendre</em> les maths, pas juste les réciter.</span></h1>
+          <p class="lead" data-v="conges">30 jeux pour s’amuser, se défier, rigoler… Ils jouent, et ils deviennent forts sans même s’en rendre compte.</p>
+          <p class="lead" data-v="jeu">Tir à la corde contre papa, morpion des calculs contre Tim, défis entre frères et sœurs… Ils se défient, ils rigolent, et ils progressent.</p>
+          <p class="lead" data-v="comprendre">30 jeux et plus de 80 activités pour compter, calculer, rendre la monnaie en francs CFA, lire l’heure et réussir ses tables. En manipulant, en jouant, en voyant pourquoi c’est juste.</p>
+          <p class="hero__for" data-v="conges">15 minutes par jour, seul ou à deux sur le même téléphone. Même au village sans internet, une fois installé.</p>
+          <p class="hero__for" data-v="jeu">30 jeux du CI au CM2, seul, à deux ou contre Tim. Même sans internet, une fois installé.</p>
+          <p class="hero__for" data-v="comprendre">Pour les enfants qui détestent les maths, qui oublient leurs tables, ou qui ont besoin de voir pour comprendre.</p>
           <div class="hero__actions">
             <a class="btn btn--primary btn--lg btn--nudge" href="#essai" data-track="hero-essai">Essayer 7 jeux gratuitement</a>
             <a class="btn btn--ghost" href="#offre" data-track="hero-offre"><span>Débloquer les 30 jeux · <span data-price-short>4 900 F</span></span></a>
@@ -69,100 +88,11 @@
       <li><strong>Un seul paiement</strong><span>pas d’abonnement</span></li>
     </ul>
 
-    <!-- ============ 2. LE PROBLÈME ============ -->
-    <section class="section" aria-labelledby="pb-t">
-      <div class="wrap pb">
-        <h2 id="pb-t">Votre enfant, c’est lui ?</h2>
-        <ul class="pains">
-          <li>Il apprend ses tables par cœur… et les oublie la semaine d’après.</li>
-          <li>Il sait que 12 × 23 = 276, mais il ne sait pas <strong>pourquoi</strong>.</li>
-          <li>Il bloque pour payer 800 F et rendre la monnaie au marché.</li>
-          <li>Il dit « je suis nul en maths » dès qu’on sort le cahier.</li>
-        </ul>
-        <div class="turn">
-          <p class="turn__big">Ce n’est pas qu’il est nul en maths. <span>C’est qu’on lui a demandé de réciter avant de comprendre.</span></p>
-          <p>À l’école, on va vite. À la maison, on n’a pas toujours le temps d’expliquer autrement. Résultat : il récite, il stresse, il oublie.</p>
-          <p class="turn__end">Math Adventure fait l’inverse.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 2 ter. CHEZ NOUS : le parent voit son enfant jouer à la maison (pub n°9) ============ -->
-    <section class="section section--sky" aria-labelledby="maison-t">
-      <div class="wrap">
-        <h2 id="maison-t">Après l’école, chez nous</h2>
-        <p class="section__lead">Le goûter, les devoirs, puis 15 minutes de maths sur le téléphone. Pas de dessins animés : des jeux où il calcule, seul ou contre papa.</p>
-        <div class="home" role="list">
-          <figure class="home__item" role="listitem">
-            <video src="assets/media/maison-devoirs-avec-maman.mp4" poster="assets/media/maison-devoirs-avec-maman.jpg" autoplay muted loop playsinline preload="none" aria-label="Un garçon fait ses devoirs à la table du salon, sa maman à côté de lui"></video>
-            <figcaption><strong>D’abord les cahiers</strong>Les devoirs se font avec maman. Le téléphone vient après, et seulement pour les maths.</figcaption>
-          </figure>
-          <figure class="home__item" role="listitem">
-            <video src="assets/media/maison-cuisine-pendant-le-repas.mp4" poster="assets/media/maison-cuisine-pendant-le-repas.jpg" autoplay muted loop playsinline preload="none" aria-label="Une petite fille joue à la Fabrique à Fruits sur le téléphone pendant que sa maman cuisine"></video>
-            <figcaption><strong>Pendant que maman cuisine</strong>La petite compte les fruits dans la Fabrique à Fruits. Elle joue seule, à son niveau.</figcaption>
-          </figure>
-          <figure class="home__item" role="listitem">
-            <video src="assets/media/maison-duel-avec-papa.mp4" poster="assets/media/maison-duel-avec-papa.jpg" autoplay muted loop playsinline preload="none" aria-label="Un garçon et son papa jouent ensemble au Tir à la Corde sur une tablette"></video>
-            <figcaption><strong>Le duel du soir</strong>Le grand défie son papa au Tir à la Corde. Celui qui calcule le plus vite tire la corde.</figcaption>
-          </figure>
-        </div>
-        <p class="home__note">Même sans internet, une fois installé. <a href="#essai" data-track="maison-essai">Essayer 7 jeux gratuitement</a></p>
-      </div>
-    </section>
-
-    <!-- ============ 2 bis. ENFANT DÉJÀ BON : rattraper le parent d'un bon élève ============ -->
-    <section class="section section--mint" aria-labelledby="fort-t">
-      <div class="wrap">
-        <h2 id="fort-t">Et si votre enfant est déjà bon en maths ?</h2>
-        <p class="section__lead">Alors ce n’est pas pour rattraper. C’est pour aller plus loin. Un enfant bon qui s’ennuie finit par détester l’école : ici, il n’attend jamais.</p>
-        <div class="boosts">
-          <article class="boost">
-            <h3>Toujours un défi à sa hauteur</h3>
-            <p>Le mode « Plus dur », ou directement les jeux de la classe au-dessus.</p>
-          </article>
-          <article class="boost">
-            <h3>Du « je sais » au réflexe</h3>
-            <p>Ses tables en 2 secondes, même sous pression : le Dojo et la Course dans les Nuages sont faits pour la vitesse et le record à battre.</p>
-          </article>
-          <article class="boost">
-            <h3>Aimer les maths, pas juste les réussir</h3>
-            <p>C’est l’amour des maths qui tient quand ça devient dur.</p>
-          </article>
-        </div>
-        <div class="boosts__end">
-          <p>Il n’a pas besoin d’aide. Il a besoin d’un vrai défi.</p>
-          <a class="btn btn--primary btn--lg" href="#essai" data-track="fort-essai">Essayer 7 jeux gratuitement</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 3. LA MÉTHODE EN 3 ÉTAPES ============ -->
-    <section class="section section--sky" aria-labelledby="steps-t">
-      <div class="wrap">
-        <h2 id="steps-t">Comment ça marche ? 3 étapes, 15 minutes par jour.</h2>
-        <ol class="method">
-          <li>
-            <h3>Il manipule</h3>
-            <p>Il remplit des paniers de fruits, déplace des blocs de dizaines, paie avec de vraies pièces en francs CFA. Il touche les maths.</p>
-          </li>
-          <li>
-            <h3>Il comprend</h3>
-            <p>Il voit pourquoi le résultat est juste. 12 × 23, il le voit avec des lignes qui se croisent, pas avec une formule à apprendre.</p>
-          </li>
-          <li>
-            <h3>Il retient</h3>
-            <p>Le jeu retient ce qu’il a raté et le lui refait faire plus souvent, jusqu’à ce que ce soit automatique. Sans punition, sans stress.</p>
-          </li>
-        </ol>
-        <p class="method__quote">Quand on comprend, on n’a plus besoin de réciter par cœur.</p>
-      </div>
-    </section>
-
-    <!-- ============ 4. ESSAI GRATUIT ============ -->
+    <!-- ============ 2. ESSAI GRATUIT : juste après le héros, on joue d’abord ============ -->
     <section class="section" id="essai" aria-labelledby="essai-t">
       <div class="wrap">
-        <h2 id="essai-t">Essayez avant de payer. 10 minutes suffisent.</h2>
-        <p class="section__lead">Ces 7 jeux sont ouverts en entier, sans inscription. Donnez le téléphone à votre enfant, et regardez-le jouer. <strong>Vous verrez tout de suite s’il comprend ou s’il récite.</strong></p>
+        <h2 id="essai-t">7 jeux gratuits. Il joue tout de suite.</h2>
+        <p class="section__lead">Ouverts en entier, sans inscription. Donnez le téléphone à votre enfant et regardez-le jouer : <strong>vous verrez tout de suite s’il en redemande.</strong></p>
         <div class="demos">
           <article class="demo">
             <div class="demo__media"><video data-lazy src="assets/media/cahier-de-tim.mp4" poster="assets/media/cahier-de-tim.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
@@ -239,7 +169,67 @@
       </div>
     </section>
 
-    <!-- ============ 5. PAR CLASSE ============ -->
+    <!-- ============ 3. CHEZ NOUS : le parent voit son enfant jouer à la maison (pub n°9) ============ -->
+    <section class="section section--sky" aria-labelledby="maison-t">
+      <div class="wrap">
+        <h2 id="maison-t"><span data-v="jeu comprendre">Après l’école, chez nous</span><span data-v="conges">Pendant les congés, chez nous</span></h2>
+        <p class="section__lead" data-v="jeu comprendre">Le goûter, les devoirs, puis 15 minutes de maths sur le téléphone. Pas de dessins animés : des jeux où il calcule, seul ou contre papa.</p>
+        <p class="section__lead" data-v="conges">Le matin, le cahier de vacances. L’après-midi, 15 minutes de maths sur le téléphone. Pas de dessins animés : des jeux où il calcule, seul ou contre papa.</p>
+        <div class="home" role="list">
+          <figure class="home__item" role="listitem">
+            <video src="assets/media/maison-devoirs-avec-maman.mp4" poster="assets/media/maison-devoirs-avec-maman.jpg" autoplay muted loop playsinline preload="none" aria-label="Un garçon fait ses devoirs à la table du salon, sa maman à côté de lui"></video>
+            <figcaption><strong>D’abord les cahiers</strong>Les devoirs se font avec maman. Le téléphone vient après, et seulement pour les maths.</figcaption>
+          </figure>
+          <figure class="home__item" role="listitem">
+            <video src="assets/media/maison-cuisine-pendant-le-repas.mp4" poster="assets/media/maison-cuisine-pendant-le-repas.jpg" autoplay muted loop playsinline preload="none" aria-label="Une petite fille joue à la Fabrique à Fruits sur le téléphone pendant que sa maman cuisine"></video>
+            <figcaption><strong>Pendant que maman cuisine</strong>La petite compte les fruits dans la Fabrique à Fruits. Elle joue seule, à son niveau.</figcaption>
+          </figure>
+          <figure class="home__item" role="listitem">
+            <video src="assets/media/maison-duel-avec-papa.mp4" poster="assets/media/maison-duel-avec-papa.jpg" autoplay muted loop playsinline preload="none" aria-label="Un garçon et son papa jouent ensemble au Tir à la Corde sur une tablette"></video>
+            <figcaption><strong>Le duel du soir</strong>Le grand défie son papa au Tir à la Corde. Celui qui calcule le plus vite tire la corde.</figcaption>
+          </figure>
+        </div>
+        <p class="home__note">Même sans internet, une fois installé. <a href="#essai" data-track="maison-essai">Essayer 7 jeux gratuitement</a></p>
+      </div>
+    </section>
+
+    <!-- ============ 4. LE PROBLÈME (réduit) ============ -->
+    <section class="section" aria-labelledby="pb-t">
+      <div class="wrap pb">
+        <h2 id="pb-t">Votre enfant, c’est lui ?</h2>
+        <ul class="pains">
+          <li>Il apprend ses tables par cœur… et les oublie la semaine d’après.</li>
+          <li>Il dit « je suis nul en maths » dès qu’on sort le cahier.</li>
+        </ul>
+        <div class="turn">
+          <p class="turn__big">Ce n’est pas qu’il est nul en maths. <span>C’est qu’il n’a jamais eu envie d’en faire.</span></p>
+          <p class="turn__end">Ici, il en redemande.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. ENFANT DÉJÀ BON : rattraper le parent d'un bon élève ============ -->
+    <section class="section section--mint" aria-labelledby="fort-t">
+      <div class="wrap">
+        <h2 id="fort-t">Et si votre enfant est déjà bon en maths ?</h2>
+        <p class="section__lead">Alors c’est pour aller plus loin : ici, il n’attend jamais.</p>
+        <div class="boosts">
+          <article class="boost">
+            <h3>Toujours un défi à sa hauteur</h3>
+            <p>Le mode « Plus dur », ou directement les jeux de la classe au-dessus.</p>
+          </article>
+          <article class="boost">
+            <h3>Du « je sais » au réflexe</h3>
+            <p>Ses tables en 2 secondes, même sous pression : le Dojo et la Course dans les Nuages sont faits pour la vitesse et le record à battre.</p>
+          </article>
+        </div>
+        <div class="boosts__end">
+          <a class="btn btn--primary btn--lg" href="#essai" data-track="fort-essai">Essayer 7 jeux gratuitement</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. PAR CLASSE ============ -->
     <section class="section section--sky" aria-labelledby="classes-t">
       <div class="wrap">
         <h2 id="classes-t">Qu’est-ce qu’il va apprendre, dans sa classe ?</h2>
@@ -282,37 +272,37 @@
       </div>
     </section>
 
-    <!-- ============ 6. LA DIFFÉRENCE ============ -->
+    <!-- ============ 7. CE QU'IL VIT DANS LES JEUX (ex « comment » + « pourquoi ça marche ») ============ -->
     <section class="section" aria-labelledby="methode-t">
       <div class="wrap">
-        <h2 id="methode-t">Pourquoi ça marche, quand les cahiers ne marchent pas ?</h2>
+        <h2 id="methode-t">Il ne récite pas : il vit les maths.</h2>
         <div class="features">
           <article class="feature">
             <div class="feature__media phone phone--sm"><video data-lazy class="phone__screen" src="assets/media/multiplier-avec-des-lignes.mp4" poster="assets/media/multiplier-avec-des-lignes.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
             <div>
-              <h3>Il voit avant d’écrire</h3>
-              <p>12 × 23 avec des lignes qui se croisent, des blocs pour les dizaines, des opérations posées pas à pas. Votre enfant voit pourquoi le résultat est juste.</p>
+              <h3>Il voit pourquoi c’est juste</h3>
+              <p>12 × 23 avec des lignes qui se croisent, des blocs pour les dizaines, des fruits dans des paniers. Il voit le calcul avant de l’écrire.</p>
             </div>
           </article>
           <article class="feature">
             <div class="feature__media phone phone--sm"><video data-lazy class="phone__screen" src="assets/media/petit-marche.mp4" poster="assets/media/petit-marche.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
             <div>
-              <h3>Ce sont les maths de sa vie</h3>
-              <p>Payer 800 F avec les bonnes pièces, rendre la monnaie, lire l’heure, mesurer : des situations qu’il retrouve au marché et à la maison. Pas des exemples de livres français.</p>
+              <h3>Il joue avec les maths de sa vie</h3>
+              <p>Payer 800 F avec les bonnes pièces, rendre la monnaie, lire l’heure : ce qu’il retrouve au marché et à la maison.</p>
             </div>
           </article>
           <article class="feature">
             <div class="feature__media phone phone--sm"><video data-lazy class="phone__screen" src="assets/media/horloge.mp4" poster="assets/media/horloge.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
             <div>
               <h3>Il n’est jamais bloqué seul</h3>
-              <p>Tim le renard explique, encourage, et montre la solution quand l’enfant bloque. Il peut essayer, se tromper, recommencer, sans honte.</p>
+              <p>Tim explique et montre la solution quand il bloque. Ce qu’il rate revient plus souvent, jusqu’à ce que ce soit automatique. Sans punition, sans stress.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ 7. ESPACE PARENT ============ -->
+    <!-- ============ 8. ESPACE PARENT ============ -->
     <section class="section section--sky" aria-labelledby="parent-t">
       <div class="wrap parent">
         <div class="phone parent__phone">
@@ -328,7 +318,7 @@
       </div>
     </section>
 
-    <!-- ============ 8. L'OFFRE ============ -->
+    <!-- ============ 9. L'OFFRE ============ -->
     <section class="section" aria-labelledby="contenu-t">
       <div class="wrap contenu">
         <div>
@@ -415,7 +405,7 @@
       </div>
     </section>
 
-    <!-- ============ 9. FAQ ============ -->
+    <!-- ============ 10. FAQ ============ -->
     <section class="section" aria-labelledby="faq-t">
       <div class="wrap faq">
         <h2 id="faq-t">Vos questions</h2>
@@ -430,12 +420,12 @@
       </div>
     </section>
 
-    <!-- ============ 10. RAPPEL FINAL ============ -->
+    <!-- ============ 11. RAPPEL FINAL ============ -->
     <section class="section section--sky final" aria-labelledby="final-t">
       <div class="wrap final__in">
         <img src="assets/tim.svg" alt="" width="96" height="96">
-        <h2 id="final-t">Il ne déteste pas les maths. Il n’a juste pas encore compris.</h2>
-        <p class="section__lead">Essayez 7 jeux gratuitement. Laissez-le jouer 10 minutes. Vous verrez la différence.</p>
+        <h2 id="final-t">Le plus simple, c’est de le laisser jouer.</h2>
+        <p class="section__lead">7 jeux gratuits, sans inscription. 10 minutes suffisent pour voir s’il en redemande.</p>
         <a class="btn btn--primary btn--lg" href="#essai" data-track="final-essai">Essayer gratuitement</a>
       </div>
     </section>

@@ -205,7 +205,7 @@
     a.href = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent('Bonjour, j’ai une question sur Math Adventure.');
     a.addEventListener('click', function () { track('Contact'); visit.step('wa'); });
   });
-  track('ViewContent', { content_ids: ['math-adventure'], content_type: 'product', value: EUR, currency: 'EUR' });
+  track('ViewContent', { content_ids: ['math-adventure'], content_type: 'product', value: EUR, currency: 'EUR', message: document.documentElement.getAttribute('data-h') || '' });
 
   // ---------------------------------------------------------------- vidéos : jouent seulement quand elles sont visibles
   var videos = $$('video');

@@ -57,6 +57,7 @@
     window.clarity('identify', st.id);
     window.clarity('set', 'retour', back ? 'oui' : 'non');
     if (fromApp) window.clarity('set', 'depuis', 'appli');
+    window.clarity('set', 'message', document.documentElement.getAttribute('data-h') || '');
   }
 
   var src = q.get('utm_source') || (q.get('fbclid') ? 'facebook' : document.referrer ? 'lien' : 'direct');
@@ -65,6 +66,7 @@
     ad: q.get('utm_content') || q.get('utm_campaign') || '',
     back: back,
     mobile: /Mobi|Android/i.test(navigator.userAgent),
+    h: document.documentElement.getAttribute('data-h') || '',
   });
 
   // ---------------------------------------------------------------- profondeur de lecture
