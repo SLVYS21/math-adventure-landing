@@ -554,6 +554,10 @@ html.player-open, html.player-open body { overflow: hidden; }
 [data-v] { display: none; }
 html[data-h="jeu"] [data-v~="jeu"],
 html[data-h="conges"] [data-v~="conges"],
-html[data-h="comprendre"] [data-v~="comprendre"] { display: revert; }
+html[data-h="comprendre"] [data-v~="comprendre"] { display: block; }
+/* valeurs fixes plutôt que « revert » (absent des vieux navigateurs Android : le titre serait vide) */
+html[data-h="jeu"] span[data-v~="jeu"],
+html[data-h="conges"] span[data-v~="conges"],
+html[data-h="comprendre"] span[data-v~="comprendre"] { display: inline; }
 /* titre « congés » plus long : plus large et plus petit pour rester lisible sur téléphone */
 html[data-h="conges"] .hero h1 { max-width: 22ch; font-size: clamp(1.75rem, 5.6vw, 2.8rem); }
