@@ -9,7 +9,7 @@ window.MA_CONFIG = {
   /** ID du pixel Meta (laisser vide pour désactiver) */
   pixelId: '1149409637780474',
   whatsapp: '2290161879788',
-  price: 2900, // offre du jour 03/12 (code Chariow −2 000 F) : remettre 4900 et launch = null après
+  price: 4900,
   /** prix barré affiché (mettre 0 pour ne pas en afficher). Pendant le lancement, c'est le prix d'après. */
   oldPrice: 0,
   /**
@@ -18,7 +18,7 @@ window.MA_CONFIG = {
    * (puis mettre price = priceAfter et launch = null ici).
    */
   /** code : code promo Chariow envoyé tout seul avec le paiement pendant l'offre (le prix Chariow ne bouge pas) */
-  launch: { endsAt: '2026-12-03T23:59:59+00:00', priceAfter: 4900, code: 'DAY2000' }, // offre du jour 03/12 (minuit Ouaga/Abidjan). Black Friday retiré le 29/11 (bandeau + compte à rebours) ; ancien réglage : { endsAt: '2026-12-05T23:59:59+01:00', priceAfter: 7900 }
+  launch: null, // offre du jour 03/12 (2 900 F, code DAY2000) arrêtée à 15 h ; ancien réglage : { endsAt: '2026-12-03T23:59:59+00:00', priceAfter: 4900, code: 'DAY2000' }. Black Friday retiré le 29/11 (bandeau + compte à rebours) ; ancien réglage : { endsAt: '2026-12-05T23:59:59+01:00', priceAfter: 7900 }
   /** pays du numéro proposé si le lien de la pub (?c=bf) et le fuseau horaire du téléphone ne disent rien */
   defaultCountry: 'GA',
   /** ID du projet Microsoft Clarity (clarity.microsoft.com → Paramètres → ID du projet ; vide = désactivé) */
