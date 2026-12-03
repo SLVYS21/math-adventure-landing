@@ -33,7 +33,7 @@
     $$('[data-launch], [data-launch-bar]').forEach(function (el) { el.hidden = false; });
     var bar = $('[data-launch-bar]');
     var boxes = $('[data-countdown-boxes]');
-    if (boxes) boxes.setAttribute('aria-label', 'L’offre Black Friday se termine le ' + dateTxt);
+    if (boxes) boxes.setAttribute('aria-label', 'L’offre du jour se termine ce soir à minuit');
     var cd = { d: $('[data-cd="d"]'), h: $('[data-cd="h"]'), m: $('[data-cd="m"]'), s: $('[data-cd="s"]') };
     var note = $('[data-sticky-note]');
     var pad = function (n) { return n < 10 ? '0' + n : String(n); };
@@ -45,7 +45,7 @@
       var txt = (d ? d + ' j ' : '') + pad(h) + ' h ' + pad(m) + ' min ' + pad(s) + ' s';
       $$('[data-countdown]').forEach(function (el) { el.textContent = txt; });
       if (cd.d) { cd.d.textContent = pad(d); cd.h.textContent = pad(h); cd.m.textContent = pad(m); cd.s.textContent = pad(s); }
-      if (note) note.textContent = d ? 'Black Friday · encore ' + d + ' j' : 'Black Friday · fin aujourd’hui';
+      if (note) note.textContent = d ? 'Offre du jour · encore ' + d + ' j' : 'Offre du jour · fin ce soir';
       if (bar) bar.classList.toggle('is-last', left < 86400000); // dernières 24 h : la barre passe au rouge
       setTimeout(tick, 1000 - (Date.now() % 1000));
     };
@@ -344,6 +344,9 @@
       fbc: window.maCookie ? window.maCookie('_fbc') : '',
       url: location.href.split('#')[0],
     });
+    // Offre du jour : le code Chariow de launch.code part tout seul (le prix reste 4 900 F dans Chariow).
+    // Un code tapé par le parent passe avant.
+    if (!body.discount_code && inLaunch && launch.code) body.discount_code = launch.code;
     if (!body.discount_code) delete body.discount_code;
 
     fetch(cfg.serverUrl + '/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
