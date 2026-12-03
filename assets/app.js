@@ -73,7 +73,7 @@
   });
 
   /**
-   * Fenêtre de jeu. Le cadre est créé au premier « Jouer » puis GARDÉ : fermer = pause (l'appli coupe le son
+   * Fenêtre de jeu. Le cadre est créé au premier « Essayer ce jeu » puis GARDÉ : fermer = pause (l'appli coupe le son
    * et met le jeu en pause), rouvrir le même jeu = on reprend exactement là ; un autre jeu = message à l'appli,
    * sans rechargement. Le retour du téléphone ferme la fenêtre (une entrée d'historique par ouverture).
    */
