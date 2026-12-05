@@ -58,6 +58,7 @@
     window.clarity('set', 'retour', back ? 'oui' : 'non');
     if (fromApp) window.clarity('set', 'depuis', 'appli');
     window.clarity('set', 'message', document.documentElement.getAttribute('data-h') || '');
+    if (window.maPx) window.clarity('set', 'prix', String(window.maPx));
   }
 
   var src = q.get('utm_source') || (q.get('fbclid') ? 'facebook' : document.referrer ? 'lien' : 'direct');
@@ -67,6 +68,7 @@
     back: back,
     mobile: /Mobi|Android/i.test(navigator.userAgent),
     h: document.documentElement.getAttribute('data-h') || '',
+    px: window.maPx || 0,
   });
 
   // ---------------------------------------------------------------- profondeur de lecture

@@ -33,5 +33,12 @@ window.MA_CONFIG = {
    * comprendre = l'ancien message (visible seulement avec ?h=comprendre).
    * Après `until`, tout le monde voit `after`. Un lien de pub peut forcer sa variante : ?h=conges.
    */
+  /**
+   * Test des prix (05/12) : chaque nouveau visiteur tire un prix dans `variants` et le garde.
+   * Le prix Chariow reste 4 900 F ; le serveur ajoute le code qui va avec (PRICE_CODES : 3900 → MATH1000, 2900 → DAY2000).
+   * Pas de prix barré : on mesure le prix seul. ?p=3900 force un prix (lien de pub ou pour vérifier).
+   * Après `until`, tout le monde voit `after`. Mettre null pour arrêter le test (retour à `price`).
+   */
+  priceTest: { variants: [4900, 3900, 2900], until: '2027-01-05T23:59:59+00:00', after: 4900 },
   heroTest: { variants: ['jeu', 'conges'], until: '2027-01-05T23:59:59+00:00', after: 'jeu' },
 };

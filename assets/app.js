@@ -13,6 +13,9 @@
   var launchEnd = launch ? new Date(launch.endsAt).getTime() : 0;
   var inLaunch = !!launch && Date.now() < launchEnd;
   var price = launch && !inLaunch ? launch.priceAfter : cfg.price;
+  // Test des prix (tiré dans <head>) : remplace le prix, sauf pendant une offre datée
+  var px = !inLaunch && window.maPx ? window.maPx : 0;
+  if (px) price = px;
   var oldPrice = inLaunch ? (cfg.oldPrice || launch.priceAfter) : (launch ? 0 : cfg.oldPrice);
 
   window.maPrice = price;
@@ -205,7 +208,7 @@
     a.href = 'https://wa.me/' + cfg.whatsapp + '?text=' + encodeURIComponent('Bonjour, j’ai une question sur Math Adventure.');
     a.addEventListener('click', function () { track('Contact'); visit.step('wa'); });
   });
-  track('ViewContent', { content_ids: ['math-adventure'], content_type: 'product', value: EUR, currency: 'EUR', message: document.documentElement.getAttribute('data-h') || '' });
+  track('ViewContent', { content_ids: ['math-adventure'], content_type: 'product', value: EUR, currency: 'EUR', message: document.documentElement.getAttribute('data-h') || '', prix: px || price });
 
   // ---------------------------------------------------------------- vidéos : jouent seulement quand elles sont visibles
   var videos = $$('video');
@@ -348,6 +351,8 @@
     // Un code tapé par le parent passe avant.
     if (!body.discount_code && inLaunch && launch.code) body.discount_code = launch.code;
     if (!body.discount_code) delete body.discount_code;
+    // Test des prix : le serveur ajoute le code Chariow du prix affiché (un code tapé par le parent passe avant)
+    if (px) body.px = px;
 
     fetch(cfg.serverUrl + '/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })

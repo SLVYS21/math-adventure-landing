@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Math Adventure · 30 jeux de maths du CI au CM2</title>
-  <meta name="description" content="Et si les maths devenaient le jeu préféré de vos enfants ? 30 jeux et plus de 80 activités du CI au CM2, sans internet. Essayez 7 jeux gratuitement, puis un seul paiement de 4 900 F CFA.">
+  <meta name="description" content="Et si les maths devenaient le jeu préféré de vos enfants ? 30 jeux et plus de 80 activités du CI au CM2, sans internet. Essayez 7 jeux gratuitement, puis un seul paiement, sans abonnement.">
   <meta name="theme-color" content="#1a73c8">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Math Adventure · et si les maths devenaient leur jeu préféré ?">
-  <meta property="og:description" content="Essayez gratuitement 7 jeux dans votre navigateur. Version complète : 4 900 F CFA, une seule fois.">
+  <meta property="og:description" content="Essayez gratuitement 7 jeux dans votre navigateur. Version complète : un seul paiement, sans abonnement.">
   <meta property="og:image" content="assets/og.jpg">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="preload" href="assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css?v=20261130">
-  <script src="assets/config.js?v=20261203"></script>
+  <script src="assets/config.js?v=20261205"></script>
   <script>
     // Test A/B du message d'accueil : une variante par visiteur, gardée d'une visite à l'autre.
     // ?h=jeu|conges|comprendre force une variante (lien de pub assorti, ou pour la voir soi-même).
@@ -27,10 +27,24 @@
       if (all.indexOf(h) < 0) h = pool.indexOf(saved) >= 0 ? saved : pool[Math.floor(Math.random() * pool.length)];
       try { localStorage.setItem('ma-h', h); } catch (e) {}
       document.documentElement.setAttribute('data-h', h);
+
+      // Test des prix : même principe, un prix par visiteur, gardé. ?p=2900|3900|4900 force un prix.
+      // Le prix Chariow reste 4 900 F : le serveur ajoute le code de réduction qui correspond (jamais visible ici).
+      var pt = (window.MA_CONFIG || {}).priceTest || null;
+      if (pt && pt.variants && pt.variants.length) {
+        var pp = pt.variants.slice();
+        if (pt.until && Date.now() > Date.parse(pt.until)) pp = [pt.after || pp[0]];
+        var p = Number(new URLSearchParams(location.search).get('p')), sp = null;
+        try { sp = Number(localStorage.getItem('ma-p')); } catch (e) {}
+        if (pt.variants.indexOf(p) < 0) p = pp.indexOf(sp) >= 0 ? sp : pp[Math.floor(Math.random() * pp.length)];
+        try { localStorage.setItem('ma-p', String(p)); } catch (e) {}
+        window.maPx = p;
+        document.documentElement.setAttribute('data-p', String(p));
+      }
     })();
   </script>
   <script src="assets/pixel.js?v=20261130"></script>
-  <script src="assets/visit.js?v=20261130"></script>
+  <script src="assets/visit.js?v=20261205"></script>
 </head>
 <body>
   <a class="skip" href="#essai">Aller aux jeux à essayer</a>
@@ -464,6 +478,6 @@
     </div>
   </div>
 
-  <script src="assets/app.js?v=20261203" defer></script>
+  <script src="assets/app.js?v=20261205" defer></script>
 </body>
 </html>
