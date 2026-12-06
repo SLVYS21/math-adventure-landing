@@ -561,3 +561,18 @@ html[data-h="conges"] span[data-v~="conges"],
 html[data-h="comprendre"] span[data-v~="comprendre"] { display: inline; }
 /* titre « congés » plus long : plus large et plus petit pour rester lisible sur téléphone */
 html[data-h="conges"] .hero h1 { max-width: 22ch; font-size: clamp(1.75rem, 5.6vw, 2.8rem); }
+
+/* ———— Avis : captures WhatsApp ———— */
+/* mobile : bande qui défile au doigt (une capture et le bord de la suivante) ; ≥ 900 px : 3 colonnes en mosaïque */
+.avis__list {
+  list-style: none; margin: var(--s6) calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) var(--s2);
+  display: flex; gap: var(--s4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.avis__list::-webkit-scrollbar { display: none; }
+.avis__item { flex: 0 0 min(82%, 340px); scroll-snap-align: start; margin: 0; }
+.avis__item img { width: 100%; height: auto; border-radius: var(--r-md); box-shadow: var(--lift); background: #0b0b0b; }
+.avis__who { margin-top: var(--s2); font-size: 0.95rem; color: var(--ink-soft); }
+@media (min-width: 900px) {
+  .avis__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6) var(--s5); align-items: start; overflow: visible; margin-inline: 0; padding-inline: 0; }
+}

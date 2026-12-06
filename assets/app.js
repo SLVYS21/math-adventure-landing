@@ -377,6 +377,24 @@
       });
   });
 
+  // Avis de parents : captures WhatsApp (section masquée tant qu'il n'y en a pas)
+  (function () {
+    var list = cfg.avis || [];
+    var sec = document.querySelector('[data-avis]');
+    var ul = document.querySelector('[data-avis-list]');
+    if (!sec || !ul || !list.length) return;
+    list.forEach(function (a) {
+      var li = document.createElement('li');
+      li.className = 'avis__item';
+      var img = document.createElement('img');
+      img.src = a.img; img.width = a.w; img.height = a.h; img.alt = a.alt; img.loading = 'lazy'; img.decoding = 'async';
+      li.appendChild(img);
+      if (a.who) { var p = document.createElement('p'); p.className = 'avis__who'; p.textContent = a.who; li.appendChild(p); }
+      ul.appendChild(li);
+    });
+    sec.hidden = false;
+  })();
+
   // Retour arrière depuis la page de paiement : le bouton redevient actif
   window.addEventListener('pageshow', function (e) { if (e.persisted) busy(false); });
 })();

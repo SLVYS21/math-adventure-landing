@@ -39,6 +39,19 @@ window.MA_CONFIG = {
    * Pas de prix barré : on mesure le prix seul. ?p=3900 force un prix (lien de pub ou pour vérifier).
    * Après `until`, tout le monde voit `after`. Mettre null pour arrêter le test (retour à `price`).
    */
+  /**
+   * Avis de parents (section « Ils l'ont acheté ») : captures WhatsApp rendues par
+   * node scripts/vitrine/whatsapp/render.mjs (qui affiche le bloc à coller ici).
+   * Uniquement de vraies réponses d'acheteurs, avec leur accord. Liste vide = section masquée.
+   */
+  avis: [
+    {"img": "assets/avis/lamine.webp", "w": 780, "h": 954, "alt": "Message WhatsApp d'un parent : « Bonjour Marc. Oui, il a déjà commencé à jouer. Ce qui m'étonne, c'est qu'il me demande lui-même de lui donner le téléphone pour jouer. D'habitude, c'est plutôt compliqué de lui proposer des exercices. Les petits défis où il faut trouver la bonne réponse. Il aime bien recommencer quand il se trompe. »", "who": "Lamine O."},
+    {"img": "assets/avis/diane.webp", "w": 780, "h": 998, "alt": "Message WhatsApp d'un parent : « Bonjour Marc. Oui, elle aime beaucoup. Ce que j'apprécie surtout, c'est qu'elle peut choisir elle-même les jeux et essayer de trouver les réponses. Pas toujours. Je lui explique parfois certaines choses, mais elle arrive à faire plusieurs activités toute seule. C'est pratique quand je suis occupée. »", "who": "Diane Y."},
+    {"img": "assets/avis/blaise.webp", "w": 780, "h": 910, "alt": "Message WhatsApp d'un parent : « Bonjour Marc. Franchement, c'est une bonne initiative. Les jeux sont intéressants et le fait de pouvoir les utiliser sans connexion est vraiment pratique. Oui, c'est même ce que j'apprécie le plus. Une fois installé, on n'a pas besoin de chercher une connexion pour que l'enfant puisse jouer. »", "who": "Blaise K."},
+    {"img": "assets/avis/chamberlain.webp", "w": 780, "h": 998, "alt": "Message WhatsApp d'un parent : « Bonjour Marc. Oui, je trouve que c'est une bonne façon de revoir les notions de l'école. On peut lui proposer quelques jeux après les cours au lieu de toujours lui donner des exercices dans son cahier. Il préfère ça aux exercices classiques, surtout quand il y a des défis à relever. Ça change un peu sa routine. »", "who": "Chamberlain M."},
+    {"img": "assets/avis/joel.webp", "w": 780, "h": 1042, "alt": "Message WhatsApp d'un parent : « Bonjour Marc. Oui, franchement ça va. Au début je devais lui montrer comment faire, mais maintenant il comprend mieux le fonctionnement. Les additions et les multiplications surtout. J'aime bien le fait qu'il ne soit pas seulement devant une question avec des chiffres, il doit aussi manipuler les choses. »", "who": "Joël K."},
+    {"img": "assets/avis/arnaud.webp", "w": 780, "h": 998, "alt": "Message WhatsApp d'un parent : « Bonjour. J'ai parcouru plusieurs jeux avec mon fils. C'est assez varié, il y a des activités différentes et ça évite qu'il fasse toujours la même chose. Oui, ceux où il faut résoudre des petits problèmes. Il aime bien chercher avant de valider sa réponse. C'est intéressant à voir. »", "who": "Arnaud O."},
+  ],
   priceTest: { variants: [4900, 3900, 2900], until: '2027-01-05T23:59:59+00:00', after: 4900 },
   heroTest: { variants: ['jeu', 'conges'], until: '2027-01-05T23:59:59+00:00', after: 'jeu' },
 };
